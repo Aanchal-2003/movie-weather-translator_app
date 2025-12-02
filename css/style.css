@@ -1,0 +1,266 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    background-color: black;
+}
+
+/* HOME PAGE */
+
+.slider {
+    width: 600px;
+    height: 400px;
+    box-shadow: 0 6px 10px grey;
+    margin: 100px auto;
+    display: flex;
+    overflow: hidden;
+}
+
+.imageBox {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    flex-shrink: 0;
+    transition: 500ms;
+}
+
+.imageBox img {
+    width: 100%;
+    height: 100%;
+}
+
+.imageBox>a>button {
+    width: 150px;
+    height: 50px;
+    border: none;
+    background-color: #d1ab7f;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    position: absolute;
+    bottom: 30px;
+    left: 38%;
+}
+
+.imageBox>a>button:hover {
+    border: 1px solid #fff;
+    background: transparent;
+    color: #fff;
+}
+
+.btn-container>button{
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    border: none;
+    background: #d1ab7f;
+    color: #fff;
+    border-radius: 50%;
+}
+
+.btn-container>button:hover{
+    border: 1px solid #fff;
+    background: transparent;
+    color: #fff;
+}
+
+#prev{
+    position: absolute;
+    top: 48%;
+    left: 28%;
+}
+
+#next{
+    position: absolute;
+    top: 48%;
+    right:28%
+}
+
+
+
+/* MOVIE SEARCH APP */
+
+.input-box {
+    max-width: 800px;
+    padding: 10px;
+    /* border: 2px solid red; */
+    margin: auto;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 20px;
+    outline: none;
+}
+
+.container {
+    max-width: 1300px;
+    margin: auto;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    row-gap: 50px;
+    column-gap: 10px;
+    /* border: 2px solid red; */
+}
+
+.card {
+    width: 24%;
+    height: 350px;
+    box-shadow: 0 2px 10px white;
+    position: relative;
+    overflow: hidden;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+}
+
+.overview {
+    width: 100%;
+    padding: 4px;
+    position: absolute;
+    background-color: white;
+    bottom: -100%;
+    left: 0;
+    transition: 300ms;
+}
+
+.container button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 3px 6px;
+    border: none;
+    outline: none;
+    background-color: teal;
+    color: white;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+.card:hover .overview {
+    bottom: 0px;
+}
+
+
+
+
+/* WEATHER APP */
+
+.weather-container {
+    margin: 100px auto;
+    width: 400px;
+    /* height: 400px; */
+    /* border: 2px solid red; */
+    box-shadow: 0 2px 4px grey;
+    padding: 10px;
+}
+
+#wea-inp {
+    margin-top: 10px;
+    padding-left: 10px;
+}
+
+form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+form input {
+    width: 70%;
+    height: 20%;
+    padding: 10px;
+    border: none;
+    outline: none;
+    border-radius: 4px;
+}
+
+form button {
+    height: 36px;
+    margin-top: 8px;
+    padding: 4px;
+    border: none;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px teal;
+    cursor: pointer;
+}
+
+form button:hover {
+    background-color: teal;
+    color: white;
+    box-shadow: 0 3px 5px white;
+    scale: 1.1;
+}
+
+.wea-main {
+    width: 300px;
+    height: 300px;
+    background-color: white;
+    margin: 50px auto;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+}
+
+.wea-main h1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.wea-main img {
+    margin-left: 70px;
+}
+
+.wea-main p {
+    text-align: center;
+    font-size: 20px;
+    text-transform: capitalize;
+}
+
+
+/* TRANSLATOR */
+
+.translator-container {
+    margin: 100px auto;
+    width: 400px;
+    /* height: 400px; */
+    /* border: 2px solid red; */
+    box-shadow: 0 2px 4px grey;
+    padding: 10px;
+}
+
+#tra-inp{
+    width: 90%;
+    margin: auto;
+    padding: 6px;
+    outline: none;
+    border-radius: 8px;
+    margin-left: 20px;
+    border: none;
+    font-weight: 900;
+}
+
+.trans-main {
+    margin: 30px auto;
+    width: 80%;
+    background-color: white;
+    padding: 10px;
+    border-radius: 8px;
+    margin: 10px auto;
+}
+

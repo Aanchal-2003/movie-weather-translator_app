@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="weather-container">
+        <form action="">
+            <input type="text" name="" id="wea-inp" placeholder="Enter City" name="city" />
+            <button>Submit</button>
+        </form>
+        <div class="wea-main">
+
+        </div>
+    </div>
+
+
+
+
+    <script>
+        const APIKey = '9e1ac06a6f72dc48dc80d70b4f040583';
+
+        const form = document.querySelector("form");
+        const input = document.querySelector("input");
+        const content = document.querySelector(".wea-main")
+
+        content.style.display = "none";
+
+        if (form) {
+            form.addEventListener(
+                "submit", async (event) => {
+                    event.preventDefault();
+
+                    const city = input.value.trim();
+
+                    const APIURL =
+                        `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&units=metric&appid=${APIKey}`;
+
+                    const responsee = await fetch(APIURL);
+                    const dataa = await responsee.json();
+
+
+                    if (dataa.cod === 400 || dataa.cod === 404) {
+                        content.innerHTML = 'City Not Found'
+                    }
+                    else {
+                        const { name, sys, weather, main } = dataa;
+                        content.style.display = "block";
+                        content.innerHTML = `
+        <h1>${name} <mark>${sys.country}</mark></h1>
+            <h1>${main.temp}</h1>
+            <img src="https://openweathermap.org/img/wn/${weather[0].icon}@2x.png" alt="Weather Icon">
+            <p>${weather[0].description}</p>
+            `
+                    }
+                }
+            )
+        }
+    </script>
+
+    
+</body>
+
+</html>

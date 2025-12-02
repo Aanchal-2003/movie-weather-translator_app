@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3 APPS</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="slider">
+        <div class="imageBox">
+            <img src="images/movie-cover.jpg" alt="">
+            <a href="index-Movie.html">
+                <button id="btn">Let's Search Movies</button>
+            </a>
+        </div>
+        <div class="imageBox">
+            <img src="images/weather-cover.jpg" alt="">
+            <a href="index-Weather.html">
+                <button id="btn">Let's Check Weather</button>
+            </a>
+        </div>
+        <div class="imageBox">
+            <img src="images/translator-cover.jpg" alt="">
+            <a href="indexTranslator.html">
+                <button id="btn">Let's translate</button>
+            </a>
+        </div>
+    </div>
+
+    <div class="btn-container">
+        <button id="prev" onclick="slidePrev()">
+            <</button>
+                <button id="next" onclick="slideNext()">></button>
+    </div>
+
+
+
+    <script>
+        var imageBox = document.getElementsByClassName("imageBox");
+        var poe = 0;
+
+        function slideNext() {
+            poe++;
+
+            if (poe > imageBox.length - 1) {
+                poe = 0;
+            }
+
+            for (var image of imageBox) {
+                image.style.transform = `translateX(-${poe * 100}%)`
+            }
+
+        }
+
+        function slidePrev() {
+            if (poe == 0) {
+                poe = imageBox.length - 1;
+            }
+            else {
+                poe--;
+            }
+            for (var image of imageBox) {
+                image.style.transform = `translateX(-${poe * 100}%)`
+            }
+        }
+
+
+        setInterval(slideNext, 2000);
+    </script>
+
+</body>
+
+</html>

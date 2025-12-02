@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Translator</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="translator-container">
+
+        <textarea type="text" name="" id="tra-inp" placeholder="Enter Words"   name="city"></textarea>
+
+        <div class="trans-main">
+
+        </div>
+    </div>
+
+
+
+    <script>
+        const weaInp = document.querySelector("#tra-inp");
+        const heading = document.querySelector("#heading");
+        const content = document.querySelector(".trans-main");
+
+        content.style.display = "none";
+
+        weaInp.addEventListener(
+            "keyup",
+            async function (event) {
+                if (event.key == "Enter") {
+                    const targ = event.target.value;
+                    const url =
+                        `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=hi&dt=t&q=${encodeURIComponent(targ)}`;
+
+                    const res = await fetch(url);
+                    const dat = await res.json();
+
+                    const trnste = dat[0][0][0]
+
+                    content.style.display = "block"
+
+                    content.innerHTML = `<h4 id="heading">${trnste}</h4>`
+
+                }
+            }
+        )
+
+    </script>
+</body>
+
+</html>
